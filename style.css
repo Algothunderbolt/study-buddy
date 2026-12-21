@@ -1,0 +1,175 @@
+:root {
+  --colour-bg: #f4f6fb;
+  --colour-surface: #ffffff;
+  --colour-text: #1b2333;
+  --colour-muted: #4a5568;
+  --colour-primary: #1d4ed8;
+  --colour-primary-text: #ffffff;
+  --colour-back: #14532d;
+  --colour-back-text: #ffffff;
+  --colour-border: #c3cadb;
+  --colour-highlight: #e0e9ff;
+  --colour-focus: #b45309;
+  --flip-time: 0.5s;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--colour-bg);
+  color: var(--colour-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  padding: 1rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+/* Study card */
+.card-wrap {
+  perspective: 1000px;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  min-height: 14rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 14rem;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-time);
+}
+
+.card-inner.no-animation {
+  transition: none;
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  border: 2px solid var(--colour-border);
+  border-radius: 0.75rem;
+  font-size: 1.5rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-front {
+  background: var(--colour-surface);
+  color: var(--colour-text);
+}
+
+.card-back {
+  background: var(--colour-back);
+  color: var(--colour-back-text);
+  border-color: var(--colour-back);
+  transform: rotateY(180deg);
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.nav p {
+  margin: 0;
+  color: var(--colour-muted);
+  text-align: center;
+}
+
+.btn {
+  min-width: 6.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--colour-primary);
+  border-radius: 0.5rem;
+  background: var(--colour-primary);
+  color: var(--colour-primary-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  background: var(--colour-surface);
+  color: var(--colour-muted);
+  border-color: var(--colour-border);
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--colour-focus);
+  outline-offset: 3px;
+}
+
+/* Card list */
+#card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#card-list li {
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--colour-border);
+  border-radius: 0.5rem;
+  background: var(--colour-surface);
+  overflow-wrap: anywhere;
+}
+
+#card-list li.current {
+  background: var(--colour-highlight);
+  border-color: var(--colour-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition-duration: 0.01s;
+  }
+}

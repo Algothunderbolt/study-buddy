@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Buddy</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Study Buddy</h1>
+  </header>
+
+  <main>
+    <section class="study" aria-label="Study card">
+      <div class="card-wrap">
+        <button type="button" class="card" id="card" aria-label="Flip card">
+          <span class="card-inner" id="card-inner">
+            <span class="card-face card-front" id="card-front"></span>
+            <span class="card-face card-back" id="card-back"></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="nav">
+        <button type="button" class="btn" id="prev">Previous</button>
+        <p id="counter" aria-live="polite">Card 1 of 3</p>
+        <button type="button" class="btn" id="next">Next</button>
+      </div>
+    </section>
+
+    <section class="list" aria-labelledby="list-heading">
+      <h2 id="list-heading">All cards</h2>
+      <ul id="card-list"></ul>
+    </section>
+  </main>
+</body>
+</html>

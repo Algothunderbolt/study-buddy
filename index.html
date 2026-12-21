@@ -13,7 +13,11 @@
   </header>
 
   <main>
-    <section class="study" aria-label="Study card">
+    <p id="storage-message" class="message" role="alert" hidden></p>
+
+    <p id="empty-message" class="empty" hidden>No cards yet. Add one below to get started.</p>
+
+    <section class="study" id="study" aria-label="Study card">
       <div class="card-wrap">
         <button type="button" class="card" id="card" aria-label="Flip card">
           <span class="card-inner" id="card-inner">
@@ -28,6 +32,21 @@
         <p id="counter" aria-live="polite">Card 1 of 3</p>
         <button type="button" class="btn" id="next">Next</button>
       </div>
+    </section>
+
+    <section class="add" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a card</h2>
+      <form id="add-form" novalidate>
+        <label for="new-question">Question</label>
+        <input type="text" id="new-question" autocomplete="off" aria-describedby="add-message">
+
+        <label for="new-answer">Answer</label>
+        <input type="text" id="new-answer" autocomplete="off" aria-describedby="add-message">
+
+        <p id="add-message" class="message" role="alert"></p>
+
+        <button type="submit" class="btn">Add card</button>
+      </form>
     </section>
 
     <section class="list" aria-labelledby="list-heading">

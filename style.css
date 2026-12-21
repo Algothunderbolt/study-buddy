@@ -10,6 +10,8 @@
   --colour-border: #c3cadb;
   --colour-highlight: #e0e9ff;
   --colour-focus: #b45309;
+  --colour-error: #b91c1c;
+  --colour-input-border: #5b6475;
   --flip-time: 0.5s;
 }
 
@@ -142,9 +144,79 @@ main {
   cursor: not-allowed;
 }
 
-button:focus-visible {
+button:focus-visible,
+input:focus-visible {
   outline: 3px solid var(--colour-focus);
   outline-offset: 3px;
+}
+
+/* Add a card form */
+.add {
+  margin-top: 1.5rem;
+}
+
+.add form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.add label,
+.edit-form label {
+  display: block;
+  font-weight: 600;
+}
+
+.add input,
+.edit-form input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--colour-input-border);
+  border-radius: 0.5rem;
+  background: var(--colour-surface);
+  color: var(--colour-text);
+  font: inherit;
+}
+
+.add input[aria-invalid="true"],
+.edit-form input[aria-invalid="true"] {
+  border-color: var(--colour-error);
+  border-width: 3px;
+}
+
+.add .btn {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+.message {
+  margin: 0;
+  color: var(--colour-error);
+  font-weight: 600;
+}
+
+.message:empty {
+  display: none;
+}
+
+.empty {
+  padding: 1rem;
+  border: 1px dashed var(--colour-border);
+  border-radius: 0.5rem;
+  background: var(--colour-surface);
+  color: var(--colour-muted);
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 30rem) {
+  .add .btn {
+    align-self: stretch;
+  }
 }
 
 /* Card list */
@@ -155,12 +227,60 @@ button:focus-visible {
 }
 
 #card-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-bottom: 0.5rem;
   padding: 0.75rem 1rem;
   border: 1px solid var(--colour-border);
   border-radius: 0.5rem;
   background: var(--colour-surface);
   overflow-wrap: anywhere;
+}
+
+.card-text {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.edit-form,
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.edit-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.confirm p {
+  margin: 0;
+}
+
+#card-list .btn {
+  min-width: 5rem;
+}
+
+.btn-secondary {
+  background: var(--colour-surface);
+  color: var(--colour-primary);
+}
+
+.btn-danger {
+  border-color: var(--colour-error);
+  background: var(--colour-error);
+  color: var(--colour-primary-text);
 }
 
 #card-list li.current {

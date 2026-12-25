@@ -427,4 +427,142 @@ cardList.addEventListener('keydown', function (event) {
   if (event.key === 'Escape' && event.target.closest('.edit-form')) cancelEdit();
 });
 
+// ---------------------------------------------------------------------------
+// Quiz mode. It has its own state and its own card, so it never touches the
+// study area (cards, currentIndex and isFlipped are only read, never changed).
+// ---------------------------------------------------------------------------
+const quizStart = document.getElementById('quiz-start');
+const quizStartButton = document.getElementById('quiz-start-btn');
+const quizEmpty = document.getElementById('quiz-empty');
+const quizPlay = document.getElementById('quiz-play');
+const quizProgress = document.getElementById('quiz-progress');
+const quizCard = document.getElementById('quiz-card');
+const quizInner = document.getElementById('quiz-card-inner');
+const quizFront = document.getElementById('quiz-card-front');
+const quizBack = document.getElementById('quiz-card-back');
+const quizGot = document.getElementById('quiz-got');
+const quizNot = document.getElementById('quiz-not');
+const quizResult = document.getElementById('quiz-result');
+const quizScoreHeading = document.getElementById('quiz-score');
+const quizAgain = document.getElementById('quiz-again');
+const quizBackButton = document.getElementById('quiz-back');
+const quizShuffle = document.getElementById('quiz-shuffle');
+
+let quizDeck = [];
+let quizIndex = 0;
+let quizFlipped = false;
+let quizScore = 0;
+
+// Shows one of the three quiz views: 'start', 'play' or 'result'
+function showQuizView(view) {
+  quizStart.hidden = view !== 'start';
+  quizPlay.hidden = view !== 'play';
+  quizResult.hidden = view !== 'result';
+}
+
+function renderQuizCard() {
+  const card = quizDeck[quizIndex];
+  quizFront.textContent = card.question;
+  quizBack.textContent = card.answer;
+  quizInner.classList.toggle('flipped', quizFlipped);
+
+  // Only the visible side is exposed to screen readers
+  quizFront.setAttribute('aria-hidden', String(quizFlipped));
+  quizBack.setAttribute('aria-hidden', String(!quizFlipped));
+  quizCard.setAttribute(
+    'aria-label',
+    (quizFlipped ? 'Answer: ' + card.answer : 'Question: ' + card.question) +
+      '. Press to flip.'
+  );
+
+  quizProgress.textContent = 'Question ' + (quizIndex + 1) + ' of ' + quizDeck.length;
+
+  // The answer can only be marked once the card has been flipped
+  quizGot.disabled = !quizFlipped;
+  quizNot.disabled = !quizFlipped;
+}
+
+// Shows the current question face-up with no animation, then moves focus to the card
+function showQuizQuestion() {
+  quizFlipped = false;
+  quizInner.classList.add('no-animation');
+  renderQuizCard();
+  void quizInner.offsetWidth; // force a reflow so the snap is applied before animation returns
+  quizInner.classList.remove('no-animation');
+  quizCard.focus();
+}
+
+// Fisher-Yates: working back from the last position, swap each item with a randomly
+// chosen item from the part not yet settled (itself included). Every order is equally
+// likely. Sorting with Math.random() is not fair, so it is not used. This changes the
+// list it is given, so only ever pass it a copy.
+function shuffleInPlace(list) {
+  for (let i = list.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const held = list[i];
+    list[i] = list[j];
+    list[j] = held;
+  }
+  return list;
+}
+
+function startQuiz() {
+  if (cards.length === 0) {
+    quizEmpty.hidden = false;
+    return;
+  }
+  quizEmpty.hidden = true;
+
+  // A snapshot, so editing or deleting cards mid-quiz cannot break the run
+  quizDeck = cards.map(function (card) {
+    return { question: card.question, answer: card.answer };
+  });
+  // Shuffling the copy leaves the saved cards and the All cards list in their own order
+  if (quizShuffle.checked) shuffleInPlace(quizDeck);
+  quizIndex = 0;
+  quizScore = 0;
+  showQuizView('play');
+  showQuizQuestion();
+}
+
+function finishQuiz() {
+  quizScoreHeading.textContent = 'You scored ' + quizScore + ' / ' + quizDeck.length;
+  showQuizView('result');
+  quizScoreHeading.focus();
+}
+
+function answerQuiz(gotIt) {
+  if (!quizFlipped) return;
+  if (gotIt) quizScore += 1;
+
+  if (quizIndex < quizDeck.length - 1) {
+    quizIndex += 1;
+    showQuizQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function backToCards() {
+  showQuizView('start');
+  // Put focus somewhere sensible so it is never lost to the top of the page
+  if (!studySection.hidden) {
+    cardButton.focus();
+  } else {
+    quizStartButton.focus();
+  }
+}
+
+// A real <button>, so Enter and Space also trigger this click handler
+quizCard.addEventListener('click', function () {
+  quizFlipped = !quizFlipped;
+  renderQuizCard();
+});
+
+quizStartButton.addEventListener('click', startQuiz);
+quizGot.addEventListener('click', function () { answerQuiz(true); });
+quizNot.addEventListener('click', function () { answerQuiz(false); });
+quizAgain.addEventListener('click', startQuiz);
+quizBackButton.addEventListener('click', backToCards);
+
 render();

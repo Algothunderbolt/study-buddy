@@ -34,6 +34,49 @@
       </div>
     </section>
 
+    <section class="quiz" id="quiz" aria-labelledby="quiz-heading">
+      <h2 id="quiz-heading">Quiz</h2>
+
+      <!-- Start view -->
+      <div id="quiz-start">
+        <p>Test yourself on every card, one at a time.</p>
+        <label class="quiz-option" for="quiz-shuffle">
+          <input type="checkbox" id="quiz-shuffle">
+          Shuffle the cards
+        </label>
+        <button type="button" class="btn" id="quiz-start-btn">Start quiz</button>
+        <p id="quiz-empty" class="empty" role="status" hidden>No cards yet. Add a few below, then come back for a quiz.</p>
+      </div>
+
+      <!-- Play view -->
+      <div id="quiz-play" hidden>
+        <p id="quiz-progress" class="quiz-progress">Question 1 of 1</p>
+
+        <div class="card-wrap">
+          <button type="button" class="card" id="quiz-card" aria-label="Flip card">
+            <span class="card-inner" id="quiz-card-inner">
+              <span class="card-face card-front" id="quiz-card-front"></span>
+              <span class="card-face card-back" id="quiz-card-back"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="quiz-answers">
+          <button type="button" class="btn" id="quiz-got" disabled>Got it</button>
+          <button type="button" class="btn btn-secondary" id="quiz-not" disabled>Not yet</button>
+        </div>
+      </div>
+
+      <!-- Result view -->
+      <div id="quiz-result" hidden>
+        <h3 id="quiz-score" tabindex="-1">You scored 0 / 0</h3>
+        <div class="quiz-answers">
+          <button type="button" class="btn" id="quiz-again">Try again</button>
+          <button type="button" class="btn btn-secondary" id="quiz-back">Back to cards</button>
+        </div>
+      </div>
+    </section>
+
     <section class="add" aria-labelledby="add-heading">
       <h2 id="add-heading">Add a card</h2>
       <form id="add-form" novalidate>

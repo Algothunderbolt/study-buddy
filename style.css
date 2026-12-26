@@ -8,6 +8,7 @@
   --colour-back: #14532d;
   --colour-back-text: #ffffff;
   --colour-border: #c3cadb;
+  --colour-control-border: #737d94;
   --colour-highlight: #e0e9ff;
   --colour-focus: #b45309;
   --colour-error: #b91c1c;
@@ -65,8 +66,8 @@ main {
 }
 
 .card-inner {
-  position: relative;
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   min-height: 14rem;
   transform-style: preserve-3d;
@@ -81,14 +82,14 @@ main {
   transform: rotateY(180deg);
 }
 
+/* Both sides share one grid cell, so the card grows to fit the longer one */
 .card-face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  border: 2px solid var(--colour-border);
+  border: 2px solid var(--colour-control-border);
   border-radius: 0.75rem;
   font-size: 1.5rem;
   text-align: center;
@@ -140,7 +141,7 @@ main {
 .btn:disabled {
   background: var(--colour-surface);
   color: var(--colour-muted);
-  border-color: var(--colour-border);
+  border-color: var(--colour-control-border);
   cursor: not-allowed;
 }
 

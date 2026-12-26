@@ -275,10 +275,13 @@ cardButton.addEventListener('click', function () {
 
 prevButton.addEventListener('click', function () {
   if (currentIndex > 0) goTo(currentIndex - 1);
+  // A disabled button cannot keep focus, so move it to the card
+  if (prevButton.disabled) cardButton.focus();
 });
 
 nextButton.addEventListener('click', function () {
   if (currentIndex < cards.length - 1) goTo(currentIndex + 1);
+  if (nextButton.disabled) cardButton.focus();
 });
 
 addForm.addEventListener('submit', function (event) {
